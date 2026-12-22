@@ -186,25 +186,14 @@ function landing() {
   );
 }
 
-function logo(): SVGSVGElement {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '0 0 32 32');
-  svg.setAttribute('class', 'logo');
-  svg.setAttribute('aria-hidden', 'true');
-  const hex = document.createElementNS(ns, 'path');
-  hex.setAttribute('d', 'M16 2.5 28 9.5v13L16 29.5 4 22.5v-13Z');
-  hex.setAttribute('fill', 'none');
-  hex.setAttribute('stroke', 'currentColor');
-  hex.setAttribute('stroke-width', '2');
-  const flag = document.createElementNS(ns, 'path');
-  flag.setAttribute('d', 'M12 23V9h9l-2 3.5 2 3.5h-7');
-  flag.setAttribute('fill', 'none');
-  flag.setAttribute('stroke', 'currentColor');
-  flag.setAttribute('stroke-width', '2');
-  flag.setAttribute('stroke-linejoin', 'round');
-  svg.append(hex, flag);
-  return svg;
+function logo(): HTMLImageElement {
+  const img = document.createElement('img');
+  img.src = '/logo-mark.svg?v=3';
+  img.alt = '';
+  img.className = 'logo';
+  img.width = 28;
+  img.height = 28;
+  return img;
 }
 
 // ------------------------------------------------------------------ board
